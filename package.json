@@ -1,0 +1,8 @@
+{
+    "name": "saas-pricing-registry-site",
+    "private": true,
+    "type": "module",
+    "description": "Builds the public changelog pages for the SaaS & AI Pricing Registry",
+    "engines": { "node": ">=20" },
+    "scripts": { "build": "node scripts/build-site.mjs site" }
+}
