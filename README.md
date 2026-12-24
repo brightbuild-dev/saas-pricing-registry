@@ -42,6 +42,15 @@ claude mcp add --transport http saas-pricing https://ats-ch-1--saas-pricing-api.
 
 You are not charged for unknown products, pages without public prices or empty results.
 
+## Worked example
+
+Asked "Did Fireworks change its DeepSeek V4.1 Flash prices in December?", an agent makes two calls:
+
+1. `search_products` with `{"query": "fireworks"}` returns the id `fireworks-ai` (free).
+2. `pricing_changes` with `{"productIds": ["fireworks-ai"], "since": "2026-12-01"}` returns a change first seen on 2026-12-05. The row `$0.0042 | $0.21 | $0.84 | DeepSeek V4.1 Flash 1017` was replaced by `$0.003 | $0.15 | $0.6 | DeepSeek V4.1 Flash 1017` ($0.02).
+
+The agent answers: yes, cached input, input and output per 1M tokens dropped about 29%, with the link to fireworks.ai/pricing. The full responses are in the [Store README](https://apify.com/ats.ch/saas-pricing-api).
+
 ## REST API
 
 ```bash
